@@ -1,0 +1,1 @@
+{"description":"Twin Postcards: Archipelago Atlas — a spot-the-difference game of 24 tropical postcards, 264 differences and 7 modes.","license":"MIT","name":"twin-postcards-makefun","private":true,"scripts":{"handin":"node main.ts","serve":"node serve.ts","test":"node test.mjs"},"type":"module","version":"1.0.0"}

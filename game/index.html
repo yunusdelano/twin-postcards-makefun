@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Postcards: Archipelago Atlas — Spot the Difference</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="masthead">
+    <div class="brand">
+      <div class="stamp-badge" aria-hidden="true">✉</div>
+      <div>
+        <h1>Twin Postcards</h1>
+        <p>Archipelago Atlas · spot the difference</p>
+      </div>
+    </div>
+    <div class="scene-title">
+      <div id="sceneName">Coral Harbor</div>
+      <div id="sceneSub">Postcard № 1 of 24 · Port Sagu</div>
+    </div>
+    <div class="mast-actions">
+      <button id="atlasBtn" class="tool" title="Open the atlas of 24 postcards (A)">🗺 Atlas</button>
+      <button id="soundBtn" class="tool" title="Toggle sound">♪ Sound</button>
+      <button id="helpBtn" class="tool" title="How to play (?)">? Help</button>
+    </div>
+  </header>
+
+  <nav id="modeStrip" aria-label="Game modes"></nav>
+
+  <section id="hud" aria-label="Game status">
+    <div class="hud-box counter-box">
+      <span id="leftCount">11</span>
+      <span class="hud-label">left to find</span>
+    </div>
+    <div class="hud-box grow">
+      <div class="hud-row">
+        <span id="foundLabel">Found 0 / 11</span>
+        <span id="timerLabel">3:00</span>
+      </div>
+      <div id="progressTrack"><div id="progressFill"></div></div>
+      <div id="timerTrack"><div id="timerFill"></div></div>
+    </div>
+    <div class="hud-box"><span id="scoreLabel">0</span><span class="hud-label">score</span></div>
+    <div class="hud-box"><span id="comboLabel">×1</span><span class="hud-label">combo</span></div>
+    <div class="hud-box"><span id="livesLabel">—</span><span class="hud-label" id="livesCaption">lives</span></div>
+    <div class="hud-box"><span id="starsLabel">☆☆☆</span><span class="hud-label">postcard</span></div>
+  </section>
+
+  <main id="stage">
+    <figure class="postcard" id="cardA">
+      <div class="tape" aria-hidden="true"></div>
+      <div class="panel-wrap" id="wrapA">
+        <svg id="panelA" viewBox="0 0 640 480" role="img" aria-label="Original postcard"></svg>
+        <div class="markers" id="markersA"></div>
+        <div class="postmark" aria-hidden="true">ORIGINAL</div>
+      </div>
+      <figcaption id="captionA">The card as posted</figcaption>
+    </figure>
+
+    <div id="versus" aria-hidden="true"><span>vs</span></div>
+
+    <figure class="postcard" id="cardB">
+      <div class="tape" aria-hidden="true"></div>
+      <div class="panel-wrap" id="wrapB">
+        <svg id="panelB" viewBox="0 0 640 480" role="img" aria-label="Twin postcard with differences"></svg>
+        <div class="markers" id="markersB"></div>
+        <div class="postmark twin" aria-hidden="true" id="postmarkB">TWIN</div>
+        <div id="blinkLayer" hidden></div>
+      </div>
+      <figcaption id="captionB">The twin that arrived</figcaption>
+    </figure>
+
+    <div id="lens" hidden><div id="lensInner"></div></div>
+    <div id="cursorRing" hidden></div>
+
+    <div id="overlay" hidden>
+      <div id="overlayCard"></div>
+    </div>
+  </main>
+
+  <footer id="controls">
+    <div class="control-group">
+      <button id="hintBtn" class="action primary">💡 Hint <kbd>H</kbd></button>
+      <button id="lensBtn" class="action">🔍 Magnifier <kbd>M</kbd></button>
+      <button id="blinkBtn" class="action">◐ Blink compare <kbd>B</kbd></button>
+      <button id="pauseBtn" class="action">⏸ Pause <kbd>P</kbd></button>
+      <button id="restartBtn" class="action">↻ New card <kbd>R</kbd></button>
+      <button id="nextBtn" class="action" hidden>Next postcard →</button>
+    </div>
+    <div id="casebook" aria-label="Casebook of finds">
+      <span class="casebook-title">Casebook</span>
+      <span id="casebookEntries">Nothing stamped yet — click a difference on either card.</span>
+    </div>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/app.js"></script>
+</body>
+</html>
